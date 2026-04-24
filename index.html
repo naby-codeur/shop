@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Mode & Lifestyle - Accueil</title>
+    <meta name="description" content="Boutique moderne de mode, chaussures, accessoires et produits lifestyle">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@400;600;700&family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root {
+            --color-primary: #2d5016;
+            --color-accent: #ff6b35;
+            --color-nude: #f5e6d3;
+            --color-beige: #e8dcc6;
+            --color-dark: #1a1a1a;
+        }
+        
+        body {
+            font-family: 'Inter', 'Roboto', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+        }
+        
+        .font-title {
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+        }
+        
+        .bg-primary { background-color: var(--color-primary); }
+        .bg-accent { background-color: var(--color-accent); }
+        .bg-nude { background-color: var(--color-nude); }
+        .bg-beige { background-color: var(--color-beige); }
+        
+        .text-primary { color: var(--color-primary); }
+        .text-accent { color: var(--color-accent); }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d5016 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: var(--color-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #3a6a1f;
+            transform: scale(1.05);
+        }
+        
+        .btn-accent {
+            background: var(--color-accent);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-accent:hover {
+            background: #ff8555;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-white">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-md z-50" id="navbar">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="font-title text-2xl font-bold text-primary">
+                    <i class="fas fa-store mr-2"></i>Boutique Style
+                </a>
+                
+                <button class="md:hidden text-dark" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-dark hover:text-primary font-medium">Accueil</a>
+                    <a href="boutique.html" class="text-dark hover:text-primary font-medium">Boutique</a>
+                    <a href="about.html" class="text-dark hover:text-primary font-medium">À propos</a>
+                    <a href="contact.html" class="text-dark hover:text-primary font-medium">Contact</a>
+                    <a href="panier.html" class="relative">
+                        <i class="fas fa-shopping-cart text-xl text-dark hover:text-primary"></i>
+                        <span class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="hidden md:hidden mt-4 pb-4" id="mobileMenu">
+                <a href="index.html" class="block py-2 text-dark hover:text-primary">Accueil</a>
+                <a href="boutique.html" class="block py-2 text-dark hover:text-primary">Boutique</a>
+                <a href="about.html" class="block py-2 text-dark hover:text-primary">À propos</a>
+                <a href="contact.html" class="block py-2 text-dark hover:text-primary">Contact</a>
+                <a href="panier.html" class="block py-2 text-dark hover:text-primary">Panier</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white pt-24 pb-20 px-4">
+        <div class="container mx-auto text-center" data-aos="fade-up">
+            <h1 class="font-title text-5xl md:text-7xl font-bold mb-6">
+                Mode & Lifestyle
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200">
+                Découvrez notre collection tendance
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="boutique.html" class="btn-primary text-white px-8 py-4 rounded-full font-semibold inline-block">
+                    <i class="fas fa-shopping-bag mr-2"></i>Découvrir
+                </a>
+                <a href="panier.html" class="bg-white text-primary px-8 py-4 rounded-full font-semibold inline-block hover:bg-nude">
+                    <i class="fas fa-shopping-cart mr-2"></i>Voir le panier
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Catégories -->
+    <section class="py-16 px-4 bg-nude">
+        <div class="container mx-auto">
+            <h2 class="font-title text-4xl font-bold text-center mb-12 text-dark" data-aos="fade-up">Nos Catégories</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <a href="boutique.html?categorie=habillements" class="card-hover bg-white rounded-lg p-6 text-center shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-tshirt text-4xl text-primary mb-4"></i>
+                    <h3 class="font-title font-semibold text-dark">Habillements</h3>
+                </a>
+                <a href="boutique.html?categorie=chaussures" class="card-hover bg-white rounded-lg p-6 text-center shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-shoe-prints text-4xl text-primary mb-4"></i>
+                    <h3 class="font-title font-semibold text-dark">Chaussures</h3>
+                </a>
+                <a href="boutique.html?categorie=accessoires" class="card-hover bg-white rounded-lg p-6 text-center shadow-md" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-gem text-4xl text-primary mb-4"></i>
+                    <h3 class="font-title font-semibold text-dark">Accessoires</h3>
+                </a>
+                <a href="boutique.html?categorie=tissus" class="card-hover bg-white rounded-lg p-6 text-center shadow-md" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-cut text-4xl text-primary mb-4"></i>
+                    <h3 class="font-title font-semibold text-dark">Tissus</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Produits Populaires -->
+    <section class="py-16 px-4">
+        <div class="container mx-auto">
+            <h2 class="font-title text-4xl font-bold text-center mb-12 text-dark" data-aos="fade-up">Produits Populaires</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="popularProducts">
+                <!-- Produits chargés dynamiquement -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-16 px-4 bg-primary text-white">
+        <div class="container mx-auto text-center" data-aos="fade-up">
+            <h2 class="font-title text-4xl font-bold mb-6">Prêt à commander ?</h2>
+            <p class="text-xl mb-8 text-gray-200">Parcourez notre catalogue et passez votre commande</p>
+            <a href="boutique.html" class="btn-accent text-white px-10 py-4 rounded-full font-semibold inline-block">
+                <i class="fas fa-arrow-right mr-2"></i>Commander maintenant
+            </a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="font-title text-2xl font-bold mb-4">Boutique Style</h3>
+                    <p class="text-gray-400">Votre destination pour la mode et le lifestyle</p>
+                </div>
+                <div>
+                    <h4 class="font-title font-semibold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white">Accueil</a></li>
+                        <li><a href="boutique.html" class="hover:text-white">Boutique</a></li>
+                        <li><a href="about.html" class="hover:text-white">À propos</a></li>
+                        <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-title font-semibold mb-4">Suivez-nous</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Boutique Style. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/products.js"></script>
+    <script>
+        // Initialisation AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Update cart count
+        updateCartCount();
+        
+        // Load popular products
+        loadPopularProducts();
+    </script>
+</body>
+</html>
+
